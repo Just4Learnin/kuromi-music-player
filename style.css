@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    background: #1a1a2e;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    background: #000000;
+    border: 3px solid #ffffff;
+    border-image: linear-gradient(to right, #ff69b4, #ffffff, #ff69b4) 1;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #ff69b4;
+    text-shadow: 2px 2px #000000;
+    margin-bottom: 20px;
+}
+
+.sparkles {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #ff69b4;
+    font-size: 18px;
+}
+
+.controls-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+button {
+    background: #ff69b4;
+    color: #000000;
+    border: 2px solid #ffffff;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    flex: 1;
+}
+
+button:hover {
+    background: #000000;
+    color: #ff69b4;
+    border-color: #ff69b4;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+#modeToggle {
+    background: #ff69b4;
+    color: #000000;
+    border: 2px solid #ffffff;
+    padding: 10px 10px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    flex: none;
+    width: auto;
+}
+
+.player {
+    background: #1a1a2e;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px dashed #ff69b4;
+}
+
+.youtube-container {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+.youtube-container.active {
+    display: block;
+}
+
+.track-info {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#currentTrack {
+    font-size: 18px;
+    color: #ffffff;
+}
+
+#currentArtist {
+    font-size: 14px;
+    color: #ff69b4;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #ffffff;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #ff69b4;
+}
+
+.progress-bar.hidden {
+    display: none;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    width: 0%;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #ffffff;
+    margin-top: 5px;
+}
+
+.time.hidden {
+    display: none;
+}
+
+.controls-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#playPauseBtn[data-state="play"]::before {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 12px solid #000000;
+    position: relative;
+    top: 2px;
+    left: 4px;
+}
+
+#playPauseBtn[data-state="pause"]::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 12px;
+    background: #000000;
+    position: relative;
+    top: 2px;
+    left: 4px;
+}
+
+#playPauseBtn[data-state="pause"]::after {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 12px;
+    background: #000000;
+    position: relative;
+    top: 2px;
+    left: 6px;
+}
+
+#playPauseBtn {
+    width: 40px;
+    height: 40px;
+    background: #ff69b4;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+#prevBtn, #nextBtn {
+    width: 40px;
+    height: 40px;
+    background: #ff69b4;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#volumeSlider {
+    width: 100px;
+    height: 10px;
+    margin-left: 10px;
+}
+
+.playlist-section {
+    margin-top: 20px;
+}
+
+h2 {
+    color: #ff69b4;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.playlist {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #1a1a2e;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px dashed #ff69b4;
+}
+
+.empty-state {
+    text-align: center;
+    color: #ff69b4;
+}
+
+.hidden {
+    display: none;
+}

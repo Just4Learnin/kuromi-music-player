@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖤 Kuromi Music 🖤</title>
+    <link rel="stylesheet" href="style.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube.com; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.youtube.com">
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+    <div id="installPrompt" class="hidden">
+        <p>🖤 Install Kuromi Music 🖤</p>
+        <p>Add to your home screen for the best experience!</p>
+        <button id="installBtn">Install App</button>
+        <button id="dismissBtn">Maybe Later</button>
+    </div>
+
+    <div class="container">
+        <h1>🖤 KUROMI MUSIC 🖤</h1>
+
+        <div class="controls-top">
+            <div class="file-upload-wrapper">
+                <button id="addFiles">Add Files</button>
+                <input type="file" id="fileInput" multiple accept="audio/*" class="file-overlay">
+            </div>
+            <button id="modeToggle">Switch Mode</button>
+            <button id="clearPlaylist">Clear All</button>
+        </div>
+
+        <div class="player">
+            <div class="youtube-container" id="youtubePlayer"></div>
+            <div class="track-info">
+                <p id="currentTrack">LoFi Hip Hop Live</p>
+                <p id="currentArtist">Ready to relax/study</p>
+            </div>
+            <div class="progress-bar hidden">
+                <div id="progress" class="progress-fill"></div>
+            </div>
+            <div class="time hidden">
+                <span id="currentTime">LIVE</span>
+                <audio id="audioPlayer"></audio>
+                <span id="duration">●</span>
+            </div>
+        </div>
+
+        <div class="controls-bottom">
+            <button id="prevBtn">⏮</button>
+            <button id="playPauseBtn" data-state="play"></button>
+            <button id="nextBtn">⏭</button>
+            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+        </div>
+
+        <div class="playlist-section">
+            <h2>Playlist</h2>
+            <div id="playlist" class="playlist">
+                <div class="empty-state">
+                    <p>No songs in playlist</p>
+                    <p>Click "Add Files" to get started</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
