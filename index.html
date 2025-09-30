@@ -4,18 +4,283 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🖤 Kuromi Music 🖤</title>
-    <link rel="stylesheet" href="style.css">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube.com; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.youtube.com">
     <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background: #1a1a2e;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: #000000;
+            border: 3px solid #ffffff;
+            border-image: linear-gradient(to right, #ff69b4, #ffffff, #ff69b4) 1;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #ff69b4;
+            text-shadow: 2px 2px #000000;
+            margin-bottom: 20px;
+        }
+
+        .controls-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        button {
+            background: #ff69b4;
+            color: #000000;
+            border: 2px solid #ffffff;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #000000;
+            color: #ff69b4;
+            border-color: #ff69b4;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #addFiles {
+            width: 100%;
+        }
+
+        .file-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        #modeToggle {
+            flex: none;
+            width: auto;
+        }
+
+        .player {
+            background: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px dashed #ff69b4;
+        }
+
+        .youtube-container {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .youtube-container.active {
+            display: block;
+        }
+
+        .track-info {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #currentTrack {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        #currentArtist {
+            font-size: 14px;
+            color: #ff69b4;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #ff69b4;
+        }
+
+        .progress-bar.hidden {
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            width: 0%;
+        }
+
+        .time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #ffffff;
+            margin-top: 5px;
+        }
+
+        .time.hidden {
+            display: none;
+        }
+
+        .controls-bottom {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #playPauseBtn[data-state="play"]::before {
+            content: '';
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid #000000;
+            position: relative;
+            top: 2px;
+            left: 4px;
+        }
+
+        #playPauseBtn[data-state="pause"]::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 12px;
+            background: #000000;
+            position: relative;
+            top: 2px;
+            left: 4px;
+        }
+
+        #playPauseBtn[data-state="pause"]::after {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 12px;
+            background: #000000;
+            position: relative;
+            top: 2px;
+            left: 6px;
+        }
+
+        #playPauseBtn {
+            width: 40px;
+            height: 40px;
+            background: #ff69b4;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #prevBtn, #nextBtn {
+            width: 40px;
+            height: 40px;
+            background: #ff69b4;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #volumeSlider {
+            width: 100px;
+            height: 10px;
+            margin-left: 10px;
+        }
+
+        .playlist-section {
+            margin-top: 20px;
+        }
+
+        h2 {
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .playlist {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #1a1a2e;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px dashed #ff69b4;
+        }
+
+        .playlist-item {
+            padding: 8px;
+            margin-bottom: 5px;
+            background: #000000;
+            border: 1px solid #ff69b4;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .playlist-item:hover {
+            background: #ff69b4;
+            color: #000000;
+        }
+
+        .playlist-item.active {
+            background: #ff69b4;
+            color: #000000;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #ff69b4;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
 <body>
-    <div id="installPrompt" class="hidden">
-        <p>🖤 Install Kuromi Music 🖤</p>
-        <p>Add to your home screen for the best experience!</p>
-        <button id="installBtn">Install App</button>
-        <button id="dismissBtn">Maybe Later</button>
-    </div>
-
     <div class="container">
         <h1>🖤 KUROMI MUSIC 🖤</h1>
 
@@ -24,12 +289,12 @@
                 <button id="addFiles">Add Files</button>
                 <input type="file" id="fileInput" multiple accept="audio/*" class="file-overlay">
             </div>
-            <button id="modeToggle">Switch Mode</button>
+            <button id="modeToggle">Switch to Local</button>
             <button id="clearPlaylist">Clear All</button>
         </div>
 
         <div class="player">
-            <div class="youtube-container" id="youtubePlayer"></div>
+            <div class="youtube-container active" id="youtubePlayer"></div>
             <div class="track-info">
                 <p id="currentTrack">LoFi Hip Hop Live</p>
                 <p id="currentArtist">Ready to relax/study</p>
@@ -38,16 +303,16 @@
                 <div id="progress" class="progress-fill"></div>
             </div>
             <div class="time hidden">
-                <span id="currentTime">LIVE</span>
+                <span id="currentTime">0:00</span>
                 <audio id="audioPlayer"></audio>
-                <span id="duration">●</span>
+                <span id="duration">0:00</span>
             </div>
         </div>
 
         <div class="controls-bottom">
-            <button id="prevBtn">⏮</button>
+            <button id="prevBtn">⮜</button>
             <button id="playPauseBtn" data-state="play"></button>
-            <button id="nextBtn">⏭</button>
+            <button id="nextBtn">⮞</button>
             <input type="range" id="volumeSlider" min="0" max="100" value="50">
         </div>
 
@@ -62,6 +327,284 @@
         </div>
     </div>
 
-    <script src="renderer.js"></script>
+    <script>
+        class KuromiPlayer {
+            constructor() {
+                this.mode = 'youtube';
+                this.youtubePlayer = null;
+                this.audioPlayer = document.getElementById('audioPlayer');
+                this.currentTrackIndex = 0;
+                this.tracks = [];
+                this.isPlaying = false;
+                this.youtubeReady = false;
+
+                this.initializeElements();
+                this.setupEventListeners();
+                window.onYouTubeIframeAPIReady = () => this.setupYouTubePlayer();
+            }
+
+            initializeElements() {
+                this.playPauseBtn = document.getElementById('playPauseBtn');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.modeToggle = document.getElementById('modeToggle');
+                this.fileInput = document.getElementById('fileInput');
+                this.clearPlaylistBtn = document.getElementById('clearPlaylist');
+                this.currentTrackEl = document.getElementById('currentTrack');
+                this.currentArtistEl = document.getElementById('currentArtist');
+                this.youtubeContainer = document.getElementById('youtubePlayer');
+                this.progressBar = document.getElementById('progress');
+                this.progressContainer = document.querySelector('.progress-bar');
+                this.currentTimeEl = document.getElementById('currentTime');
+                this.durationEl = document.getElementById('duration');
+                this.volumeSlider = document.getElementById('volumeSlider');
+                this.playlistContainer = document.getElementById('playlist');
+                this.timeContainer = document.querySelector('.time');
+            }
+
+            setupYouTubePlayer() {
+                this.youtubePlayer = new YT.Player('youtubePlayer', {
+                    height: '200',
+                    width: '100%',
+                    videoId: 'jfKfPfyJRdk',
+                    playerVars: {
+                        autoplay: 0,
+                        controls: 0,
+                        modestbranding: 1,
+                        loop: 1,
+                        playlist: 'jfKfPfyJRdk',
+                        enablejsapi: 1
+                    },
+                    events: {
+                        onReady: () => {
+                            this.youtubeReady = true;
+                            this.youtubePlayer.setVolume(50);
+                        },
+                        onStateChange: (event) => {
+                            this.isPlaying = event.data === YT.PlayerState.PLAYING;
+                            this.updatePlayPauseButton();
+                        }
+                    }
+                });
+            }
+
+            setupEventListeners() {
+                this.playPauseBtn.addEventListener('click', () => this.togglePlayPause());
+                this.prevBtn.addEventListener('click', () => this.previousTrack());
+                this.nextBtn.addEventListener('click', () => this.nextTrack());
+                this.modeToggle.addEventListener('click', () => this.toggleMode());
+                this.fileInput.addEventListener('change', (e) => this.handleFiles(e.target.files));
+                this.clearPlaylistBtn.addEventListener('click', () => this.clearPlaylist());
+
+                this.audioPlayer.addEventListener('timeupdate', () => this.updateProgress());
+                this.audioPlayer.addEventListener('ended', () => this.nextTrack());
+                this.audioPlayer.addEventListener('loadedmetadata', () => this.updateDuration());
+
+                this.progressContainer.addEventListener('click', (e) => {
+                    if (this.mode === 'local' && this.audioPlayer.duration) {
+                        const rect = this.progressContainer.getBoundingClientRect();
+                        const clickX = e.clientX - rect.left;
+                        const width = rect.width;
+                        const percent = clickX / width;
+                        this.audioPlayer.currentTime = percent * this.audioPlayer.duration;
+                    }
+                });
+
+                this.volumeSlider.addEventListener('input', () => {
+                    const volume = this.volumeSlider.value / 100;
+                    if (this.mode === 'youtube' && this.youtubePlayer && this.youtubeReady) {
+                        this.youtubePlayer.setVolume(this.volumeSlider.value);
+                    } else {
+                        this.audioPlayer.volume = volume;
+                    }
+                });
+            }
+
+            togglePlayPause() {
+                if (this.mode === 'youtube') {
+                    if (!this.youtubePlayer || !this.youtubeReady) return;
+                    
+                    if (this.isPlaying) {
+                        this.youtubePlayer.pauseVideo();
+                    } else {
+                        this.youtubePlayer.playVideo();
+                    }
+                } else {
+                    if (this.tracks.length === 0) {
+                        alert('Please add music files first!');
+                        return;
+                    }
+                    
+                    if (this.audioPlayer.paused) {
+                        this.audioPlayer.play().then(() => {
+                            this.isPlaying = true;
+                            this.updatePlayPauseButton();
+                        }).catch(err => console.error('Playback failed:', err));
+                    } else {
+                        this.audioPlayer.pause();
+                        this.isPlaying = false;
+                        this.updatePlayPauseButton();
+                    }
+                }
+            }
+
+            updatePlayPauseButton() {
+                this.playPauseBtn.setAttribute('data-state', this.isPlaying ? 'pause' : 'play');
+            }
+
+            previousTrack() {
+                if (this.mode === 'local' && this.tracks.length > 0) {
+                    this.currentTrackIndex = (this.currentTrackIndex - 1 + this.tracks.length) % this.tracks.length;
+                    this.loadTrack(this.currentTrackIndex);
+                    this.updatePlaylistUI();
+                    if (this.isPlaying) this.audioPlayer.play();
+                }
+            }
+
+            nextTrack() {
+                if (this.mode === 'local' && this.tracks.length > 0) {
+                    this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length;
+                    this.loadTrack(this.currentTrackIndex);
+                    this.updatePlaylistUI();
+                    if (this.isPlaying) this.audioPlayer.play();
+                }
+            }
+
+            toggleMode() {
+                if (this.mode === 'youtube') {
+                    if (this.tracks.length === 0) {
+                        alert('Please add music files first!');
+                        return;
+                    }
+                    this.mode = 'local';
+                    this.modeToggle.textContent = 'Switch to YouTube';
+                    this.youtubeContainer.classList.remove('active');
+                    this.progressContainer.classList.remove('hidden');
+                    this.timeContainer.classList.remove('hidden');
+                    if (this.youtubePlayer && this.youtubeReady) {
+                        this.youtubePlayer.pauseVideo();
+                    }
+                    this.isPlaying = false;
+                    this.loadTrack(this.currentTrackIndex);
+                    this.updatePlayPauseButton();
+                } else {
+                    this.mode = 'youtube';
+                    this.modeToggle.textContent = 'Switch to Local';
+                    this.youtubeContainer.classList.add('active');
+                    this.progressContainer.classList.add('hidden');
+                    this.timeContainer.classList.add('hidden');
+                    this.audioPlayer.pause();
+                    this.isPlaying = false;
+                    this.currentTrackEl.textContent = 'LoFi Hip Hop Live';
+                    this.currentArtistEl.textContent = 'Ready to relax/study';
+                    this.updatePlayPauseButton();
+                }
+            }
+
+            handleFiles(files) {
+                this.tracks = Array.from(files).map(file => ({
+                    name: file.name.replace(/\.[^/.]+$/, ""),
+                    url: URL.createObjectURL(file)
+                }));
+                this.currentTrackIndex = 0;
+                this.updatePlaylist();
+                
+                if (this.mode === 'youtube') {
+                    alert('Files added! Click "Switch to Local" to play them.');
+                } else {
+                    this.loadTrack(0);
+                }
+            }
+
+            loadTrack(index) {
+                if (this.tracks[index]) {
+                    this.audioPlayer.src = this.tracks[index].url;
+                    this.currentTrackEl.textContent = this.tracks[index].name;
+                    this.currentArtistEl.textContent = 'Local File';
+                    this.updatePlaylistUI();
+                }
+            }
+
+            updatePlaylist() {
+                this.playlistContainer.innerHTML = '';
+                if (this.tracks.length === 0) {
+                    this.playlistContainer.innerHTML = `
+                        <div class="empty-state">
+                            <p>No songs in playlist</p>
+                            <p>Click "Add Files" to get started</p>
+                        </div>
+                    `;
+                } else {
+                    this.tracks.forEach((track, index) => {
+                        const trackEl = document.createElement('div');
+                        trackEl.className = 'playlist-item';
+                        if (index === this.currentTrackIndex) {
+                            trackEl.classList.add('active');
+                        }
+                        trackEl.textContent = track.name;
+                        trackEl.addEventListener('click', () => {
+                            this.currentTrackIndex = index;
+                            this.loadTrack(index);
+                            this.updatePlaylistUI();
+                            if (this.mode === 'local') {
+                                this.audioPlayer.play();
+                                this.isPlaying = true;
+                                this.updatePlayPauseButton();
+                            }
+                        });
+                        this.playlistContainer.appendChild(trackEl);
+                    });
+                }
+            }
+
+            updatePlaylistUI() {
+                const items = this.playlistContainer.querySelectorAll('.playlist-item');
+                items.forEach((item, index) => {
+                    if (index === this.currentTrackIndex) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+
+            clearPlaylist() {
+                this.tracks = [];
+                this.currentTrackIndex = 0;
+                this.audioPlayer.src = '';
+                this.audioPlayer.pause();
+                this.isPlaying = false;
+                this.updatePlaylist();
+                if (this.mode === 'local') {
+                    this.currentTrackEl.textContent = 'No Track';
+                    this.currentArtistEl.textContent = 'Add files to play';
+                }
+                this.updatePlayPauseButton();
+            }
+
+            updateProgress() {
+                if (this.mode === 'local' && this.audioPlayer.duration) {
+                    const progressPercent = (this.audioPlayer.currentTime / this.audioPlayer.duration) * 100;
+                    this.progressBar.style.width = `${progressPercent}%`;
+                    this.currentTimeEl.textContent = this.formatTime(this.audioPlayer.currentTime);
+                }
+            }
+
+            updateDuration() {
+                if (this.mode === 'local' && this.audioPlayer.duration) {
+                    this.durationEl.textContent = this.formatTime(this.audioPlayer.duration);
+                }
+            }
+
+            formatTime(seconds) {
+                if (!isFinite(seconds)) return '0:00';
+                const minutes = Math.floor(seconds / 60);
+                seconds = Math.floor(seconds % 60);
+                return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }
+        }
+
+        new KuromiPlayer();
+    </script>
 </body>
 </html>
